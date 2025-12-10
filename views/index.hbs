@@ -1,0 +1,31 @@
+<div class="p-5 mb-4 bg-light rounded-3 text-center">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Connecting Discoverers with Owners</h1>
+        <p class="col-md-8 fs-4 mx-auto">
+            Welcome to the community-driven Lost and Found Tracker. Easily post details about an item you've lost or an
+            item you've found. We bridge the gap, enhancing the likelihood of retrieving lost property.
+        </p>
+        <hr class="my-4">
+        <a class="btn btn-primary btn-lg me-md-3 mb-2 mb-md-0" href="/items/public" role="button">Browse All
+            Listings</a>
+        {{#unless user}}
+        <a class="btn btn-success btn-lg" href="/users/register" role="button">Get Started - Register Now!</a>
+        {{/unless}}
+    </div>
+</div>
+
+<div class="row text-center">
+    <div class="col-md-4">
+        <h2>Post with Ease</h2>
+        <p>Simple forms to document the item, location, date, and most importantly, an image for accurate
+            identification.</p>
+    </div>
+    <div class="col-md-4">
+        <h2>Community Driven</h2>
+        <p>A central directory accessible to all community members, promoting cooperation and trust.</p>
+    </div>
+    <div class="col-md-4">
+        <h2>Secure Authentication</h2>
+        <p>Your posts are protected. Register with local credentials or log in instantly using your GitHub account.</p>
+    </div>
+</div>

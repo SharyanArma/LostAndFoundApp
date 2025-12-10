@@ -1,0 +1,64 @@
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h2 class="mb-4">Editing: {{item.name}}</h2>
+        
+        <form action="/items/edit/{{item._id}}" method="POST" enctype="multipart/form-data">
+            
+            <div class="mb-3">
+                <label class="form-label">Item Status</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="type" id="typeLost" value="Lost" {{#if (eq item.type 'Lost')}}checked{{/if}} required>
+                    <label class="form-check-label" for="typeLost">
+                        Lost Item
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="type" id="typeFound" value="Found" {{#if (eq item.type 'Found')}}checked{{/if}}>
+                    <label class="form-check-label" for="typeFound">
+                        Found Item
+                    </label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="name" class="form-label">Item Name / Title</label>
+                <input type="text" class="form-control" id="name" name="name" value="{{item.name}}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="3" required>{{item.description}}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="date" class="form-label">Date Lost/Found</label>
+                <input type="date" class="form-control" id="date" name="date" value="{{item.date}}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">Location Lost/Found</label>
+                <input type="text" class="form-control" id="location" name="location" value="{{item.location}}" required>
+            </div>
+
+            <div class="mb-3 border p-3 rounded">
+                <label for="itemImage" class="form-label">Update Image (Optional)</label>
+                
+                {{#if item.image}}
+                    <div class="mb-2">
+                        <strong>Current Image:</strong>
+                        <img src="{{item.image}}" alt="Current item image" style="max-height: 100px; display: block;">
+                    </div>
+                    <input type="hidden" name="currentImage" value="{{item.image}}">
+                    <p class="text-muted small">Upload a new file below to replace the current image.</p>
+                {{else}}
+                    <p class="text-muted small">No image currently attached. You can add one below.</p>
+                {{/if}}
+                
+                <input class="form-control" type="file" id="itemImage" name="itemImage" accept="image/*">
+            </div>
+
+            <button type="submit" class="btn btn-success">Save Changes</button>
+            <a href="/items/my-posts" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

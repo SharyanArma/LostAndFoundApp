@@ -1,0 +1,50 @@
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h2 class="mb-4">Post a New Item</h2>
+        <form action="/items/add" method="POST" enctype="multipart/form-data">
+            
+            <div class="mb-3">
+                <label class="form-label">Item Status</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="type" id="typeLost" value="Lost" required>
+                    <label class="form-check-label" for="typeLost">
+                        Lost Item
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="type" id="typeFound" value="Found">
+                    <label class="form-check-label" for="typeFound">
+                        Found Item
+                    </label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="name" class="form-label">Item Name / Title</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="date" class="form-label">Date Lost/Found</label>
+                <input type="date" class="form-control" id="date" name="date" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">Location Lost/Found</label>
+                <input type="text" class="form-control" id="location" name="location" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="itemImage" class="form-label">Upload Image (Optional)</label>
+                <input class="form-control" type="file" id="itemImage" name="itemImage" accept="image/*">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Post</button>
+        </form>
+    </div>
+</div>

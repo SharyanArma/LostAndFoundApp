@@ -1,0 +1,20 @@
+# Node.js dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Log files and temporary files
+*.log
+npm-debug.log*
+yarn-error.log*
+.nyc_output/
+coverage/
+.DS_Store # macOS system files
+Thumbs.db # Windows system files
+
+/tmp
+
+# Build artifacts 
+dist/
+build/

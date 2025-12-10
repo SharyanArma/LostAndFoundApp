@@ -1,0 +1,47 @@
+<h2 class="mb-4">Community Listings Directory</h2>
+
+{{#if items.length}}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {{#each items}}
+        <div class="col">
+            <div class="card h-100 {{#if (eq type 'Lost')}}border-danger{{else}}border-success{{/if}}">
+                {{#if image}}
+                <img src="{{image}}" class="card-img-top" alt="{{name}}" style="height: 200px; object-fit: cover;">
+                {{/if}}
+                <div class="card-body">
+                    <span class="badge {{#if (eq type 'Lost')}}bg-danger{{else}}bg-success{{/if}} mb-2">{{type}}</span>
+                    <h5 class="card-title">{{name}}</h5>
+                    <p class="card-text text-truncate">{{description}}</p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Date:</strong> {{date}}</li> 
+                        <li class="list-group-item"><strong>Location:</strong> {{location}}</li>
+                    </ul>
+                </div>
+                <div class="card-footer text-center">
+                    <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#detailsModal{{_id}}">View Details</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal fade" id="detailsModal{{_id}}" tabindex="-1" aria-labelledby="detailsModalLabel{{_id}}" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="detailsModalLabel{{_id}}">{{name}}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong>Description:</strong> {{description}}</p>
+                        <p><strong>Date:</strong> {{date}}</p>
+                        <p><strong>Location:</strong> {{location}}</p>
+                        <hr>
+                        <p class="small text-muted">Please log in and contact the poster if this item belongs to you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+{{else}}
+    <div class="alert alert-info">No items have been posted yet. Be the first!</div>
+{{/if}}
