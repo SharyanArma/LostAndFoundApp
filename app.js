@@ -10,7 +10,8 @@ const mongoose = require('mongoose');
 const session = require('express-session');
 const passport = require('./config/passport');
 const exphbs = require('express-handlebars');
-const flash = require('connect-flash'); // Added for clarity
+const flash = require('connect-flash');
+const MongoDBStore = require('connect-mongodb-session')(session);
 
 // ------------------- Route Handlers -------------------
 var itemsRouter = require('./routes/items');
@@ -50,28 +51,50 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ------------------- SESSION & PASSPORT SETUP (CRITICAL ORDER) -------------------
-// 1. Session Middleware
+
+// Configure MongoDB Session Store
+const store = new MongoDBStore({
+    uri: process.env.MONGO_URI,
+    collection: 'sessions',
+    expires: 1000 * 60 * 60 * 24 * 7, // 7 days (in milliseconds)
+    connectionOptions: {
+        useNewUrlParser: true,
+        useUnifiedTopology: true,
+        serverSelectionTimeoutMS: 5000
+    }
+});
+
+// Catch errors 
+store.on('error', function (error) {
+    console.error('MongoDB Session Store Error:', error);
+});
+
+
+// 1. Session Middleware - USING THE MONGODB STORE
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+    // Use the MongoDB store here
+    store: store,
+    cookie: {
+        maxAge: 1000 * 60 * 60 * 24 * 7, // Cookie expiration time (7 days)
+        httpOnly: true // Recommended for security
+    }
 }));
+
 
 // 2. Flash Middleware
 app.use(flash());
 
-// 3. Passport Middleware - MUST RUN AFTER session()
+// 3. Passport Middleware
 app.use(passport.initialize());
 app.use(passport.session());
 
-// 4. Custom Middleware (Flash and Locals) - MUST RUN AFTER passport.session()
-// Makes flash messages and the user object available to ALL templates
+// 4. Custom Middleware (Flash and Locals)
 app.use((req, res, next) => {
-    // Load flash messages
     res.locals.success = req.flash('success');
     res.locals.error = req.flash('error');
-
-    // Load the user object (set by passport.session)
     res.locals.user = req.user;
     next();
 });
